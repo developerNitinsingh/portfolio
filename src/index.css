@@ -1,0 +1,39 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:wght@300;400&family=Instrument+Serif:ital@0;1&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #08090a;
+  --color-paper: #f2f0eb;
+  --color-acid: #c8f135;
+  --color-acid-dim: #a8d010;
+  --font-display: 'Bebas Neue', sans-serif;
+  --font-mono: 'DM Mono', monospace;
+  --font-serif: 'Instrument Serif', serif;
+}
+
+@layer base {
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; min-width: 320px; background: #08090a; color: var(--color-paper);
+    font-family: var(--font-mono); overflow-x: hidden;
+  }
+  body.cursor-hover .cursor-ring { width: 4rem; height: 4rem; opacity: 1; }
+  a, button, input, textarea, select { font: inherit; }
+  select option { background: #08090a; color: var(--color-paper); }
+  a { color: inherit; text-decoration: none; }
+  button { border: 0; background: transparent; color: inherit; }
+  ::selection { background: rgba(200, 241, 53, 0.28); color: #08090a; }
+  @media (pointer: fine) { body { cursor: none; } }
+}
+
+@layer utilities {
+  .ticker-text { animation: ticker 20s linear infinite; }
+  .marquee-track { animation: ticker 24s linear infinite; }
+  .stroke-text { -webkit-text-stroke: 1px rgba(242, 240, 235, 0.12); }
+}
+
+@keyframes ticker {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
