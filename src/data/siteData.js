@@ -17,7 +17,7 @@ export const aboutFacts = [
   { label: "Full Name", value: "Nitin Singh" },
   { label: "Role", value: "Full Stack Developer" },
   { label: "Location", value: "India" },
-  { label: "Experience", value: "3+ Years" },
+  { label: "Experience", value: "New" },
   { label: "Education", value: "BCA" },
   { label: "Status", value: "Open to Work", accent: true },
 ];
