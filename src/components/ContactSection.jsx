@@ -36,12 +36,6 @@ function ContactSection() {
         },
         { publicKey: emailConfig.publicKey },
       );
-      // .then((res) => {
-      //   console.log("res", res);    "3_Bb84aU2krhJRlgq"
-      // })
-      // .catch((err) => {
-      //   console.log("err", err);
-      // });
 
       setForm(initialForm);
       setStatus({

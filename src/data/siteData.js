@@ -115,7 +115,7 @@ export const allProjects = [
     tech: ["Node.js", "Mongo DB", "AI", "Express", "React", "Tailwind CSS"],
     gradient: "from-slate-950 via-slate-900 to-blue-950",
     accent: "fullstack",
-    href: "#",
+    href: "https://talvix-two.vercel.app",
     dummy: false,
   },
   {
