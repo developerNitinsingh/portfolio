@@ -127,7 +127,7 @@ export const allProjects = [
     tech: ["React", "Node js", "Tailwind CSS"],
     gradient: "from-stone-950 via-amber-950 to-orange-950",
     accent: "frontend",
-    href: "#",
+    href: "https://khushibhadauria.vercel.app",
     dummy: false,
   },
   {
