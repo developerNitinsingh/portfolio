@@ -74,7 +74,7 @@ export const featuredProjects = [
   {
     id: "02",
     title: "Portfolio website",
-    meta: "E-Commerce . React . 2024",
+    meta: "Portfolio . React . 2026",
     description: "A portfolio website for a front developer.",
     tech: ["React", "Node js", "Tailwind CSS"],
     gradient: "from-stone-950 via-amber-950 to-orange-950",
@@ -109,7 +109,7 @@ export const allProjects = [
     title: "Talvix SaaS Platform",
     category: "fullstack",
     categoryLabel: "Full Stack",
-    year: "2024",
+    year: "2026",
     description:
       "An AI resume builder and resume optimization platform with user authentication, and AI integration.",
     tech: ["Node.js", "Mongo DB", "AI", "Express", "React", "Tailwind CSS"],
@@ -122,7 +122,7 @@ export const allProjects = [
     title: "Portfolio website",
     category: "frontend",
     categoryLabel: "Frontend",
-    year: "2024",
+    year: "2026",
     description: "A portfolio website for a front developer.",
     tech: ["React", "Node js", "Tailwind CSS"],
     gradient: "from-stone-950 via-amber-950 to-orange-950",
