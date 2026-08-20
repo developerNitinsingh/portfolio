@@ -12,6 +12,7 @@ function ProjectCard({ project }) {
 
   return (
     <a
+      target="_blank"
       href={project.href}
       className="group flex flex-col overflow-hidden border border-white/10 bg-[rgba(10,12,14,0.82)] transition hover:-translate-y-1 hover:border-[rgba(200,241,53,0.32)]"
     >
