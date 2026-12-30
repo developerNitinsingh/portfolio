@@ -1,19 +1,33 @@
-import { useState } from "react";
-import { contactLinks, emailConfig } from "../data/siteData";
-import SectionHeading from "./SectionHeading";
-import emailjs from "@emailjs/browser";
+"use client";
 
-const initialForm = { name: "", email: "", budget: "", message: "" };
+import { useState, type ChangeEvent, type FormEvent } from "react";
+import { contactLinks } from "@/data/siteData";
+import SectionHeading from "@/components/SectionHeading";
+
+type ContactForm = {
+  [field: string]: string;
+  name: string;
+  email: string;
+  budget: string;
+  message: string;
+};
+
+const initialForm: ContactForm = { name: "", email: "", budget: "", message: "" };
 
 function ContactSection() {
   const [form, setForm] = useState(initialForm);
-  const [status, setStatus] = useState({ type: "idle", message: "" });
+  const [status, setStatus] = useState<{
+    type: "idle" | "success" | "error";
+    message: string;
+  }>({ type: "idle", message: "" });
   const [submitting, setSubmitting] = useState(false);
-  const handleChange = (event) => {
-    const { name, value } = event.target;
+  const handleChange = (
+    event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
+  ) => {
+    const { name, value } = event.currentTarget;
     setForm((current) => ({ ...current, [name]: value }));
   };
-  const handleSubmit = async (event) => {
+  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (!form.name.trim() || !form.email.trim() || !form.message.trim()) {
       setStatus({
@@ -23,33 +37,25 @@ function ContactSection() {
       return;
     }
     setSubmitting(true);
-    setStatus({ type: "idle", message: "" });
-    try {
-      await emailjs.send(
-        emailConfig.serviceId,
-        emailConfig.templateId,
-        {
-          name: form.name,
-          email: form.email,
-          budget: form.budget,
-          message: form.message,
-        },
-        { publicKey: emailConfig.publicKey },
-      );
-
-      setForm(initialForm);
-      setStatus({
-        type: "success",
-        message: "Message sent successfully.",
-      });
-    } catch {
-      setStatus({
-        type: "error",
-        message: "Message could not be sent right now. Please try again.",
-      });
-    } finally {
-      setSubmitting(false);
-    }
+    const subject = `Portfolio inquiry from ${form.name.trim()}`;
+    const body = [
+      `Name: ${form.name.trim()}`,
+      `Email: ${form.email.trim()}`,
+      `Project budget: ${form.budget.trim() || "Not specified"}`,
+      "",
+      form.message.trim(),
+    ].join("\n");
+    const mailto = `mailto:${contactLinks[0].value}?${new URLSearchParams({
+      subject,
+      body,
+    })}`;
+    window.location.href = mailto;
+    setStatus({
+      type: "success",
+      message: "Your email app should open with your message ready to send.",
+    });
+    setForm(initialForm);
+    setSubmitting(false);
   };
 
   return (
@@ -107,6 +113,7 @@ function ContactSection() {
               </span>
               <input
                 name="name"
+                required
                 value={form.name}
                 onChange={handleChange}
                 placeholder="John Doe"
@@ -120,6 +127,7 @@ function ContactSection() {
               <input
                 name="email"
                 type="email"
+                required
                 value={form.email}
                 onChange={handleChange}
                 placeholder="john@example.com"
@@ -144,9 +152,10 @@ function ContactSection() {
               </span>
               <textarea
                 name="message"
+                required
                 value={form.message}
                 onChange={handleChange}
-                rows="6"
+                rows={6}
                 placeholder="Tell me about your project..."
                 className="w-full resize-y border border-white/10 bg-white/5 px-4 py-3 text-sm text-white outline-none transition focus:border-[var(--color-acid)] focus:bg-[rgba(200,241,53,0.03)]"
               />
@@ -165,6 +174,9 @@ function ContactSection() {
                 {status.message}
               </p>
             ) : null}
+            <p className="text-xs leading-6 text-white/35">
+              Sending opens your email app with the message filled in.
+            </p>
           </form>
         </div>
       </div>

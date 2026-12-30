@@ -1,19 +1,21 @@
-function ProjectCard({ project }) {
+import type { allProjects } from "@/data/siteData";
+
+type Project = (typeof allProjects)[number];
+type ProjectAccent = Project["accent"];
+
+function ProjectCard({ project }: { project: Project }) {
   const badgeStyles = {
     fullstack:
       "border-[rgba(200,241,53,0.25)] bg-[rgba(200,241,53,0.08)] text-[var(--color-acid)]",
     frontend:
       "border-[rgba(59,130,246,0.25)] bg-[rgba(59,130,246,0.08)] text-sky-300",
-    backend:
-      "border-[rgba(74,222,128,0.25)] bg-[rgba(74,222,128,0.08)] text-emerald-300",
-    mobile:
-      "border-[rgba(251,146,60,0.25)] bg-[rgba(251,146,60,0.08)] text-orange-300",
-  };
+  } satisfies Record<ProjectAccent, string>;
 
   return (
     <a
-      target="_blank"
       href={project.href}
+      target={project.dummy ? undefined : "_blank"}
+      rel={project.dummy ? undefined : "noreferrer"}
       className="group flex flex-col overflow-hidden border border-white/10 bg-[rgba(10,12,14,0.82)] transition hover:-translate-y-1 hover:border-[rgba(200,241,53,0.32)]"
     >
       <div className={`overflow-hidden bg-gradient-to-br ${project.gradient}`}>

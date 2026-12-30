@@ -1,6 +1,6 @@
-import { Link } from "react-router-dom";
-import { featuredProjects } from "../data/siteData";
-import SectionHeading from "./SectionHeading";
+import Link from "next/link";
+import { featuredProjects } from "@/data/siteData";
+import SectionHeading from "@/components/SectionHeading";
 
 function FeaturedProjects() {
   return (
@@ -54,12 +54,14 @@ function FeaturedProjects() {
                   </span>
                 ))}
               </div>
-              <Link
-                to={featuredProjects[0].href}
+              <a
+                href={featuredProjects[0].href}
+                target="_blank"
+                rel="noreferrer"
                 className="inline-flex items-center border-b border-[var(--color-acid)] pb-1 text-[0.58rem] uppercase tracking-[0.28em] text-[var(--color-acid)]"
               >
                 View project
-              </Link>
+              </a>
             </div>
           </div>
         </article>
@@ -76,7 +78,12 @@ function FeaturedProjects() {
               </div>
               <div className="border-t border-white/10 p-6">
                 <div className="mb-2 flex items-start justify-between gap-3">
-                  <div className="flex flex-wrap items-center gap-2">
+                  <a
+                    href={project.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="flex flex-wrap items-center gap-2"
+                  >
                     <h3 className="font-display text-3xl tracking-[0.04em] text-white">
                       {project.title}
                     </h3>
@@ -85,7 +92,7 @@ function FeaturedProjects() {
                         Dummy
                       </span>
                     )}
-                  </div>
+                  </a>
                   <span className="text-white/30">/</span>
                 </div>
                 <p className="mb-4 text-[0.58rem] uppercase tracking-[0.26em] text-white/35">
@@ -108,7 +115,7 @@ function FeaturedProjects() {
       </div>
       <div className="mt-10 flex justify-center border-t border-white/10 pt-10">
         <Link
-          to="/projects"
+          href="/projects"
           className="inline-flex items-center justify-center bg-[var(--color-acid)] px-7 py-3 font-display text-2xl tracking-[0.05em] text-[var(--color-ink)] transition hover:-translate-y-0.5 hover:bg-[var(--color-acid-dim)]"
         >
           All Projects

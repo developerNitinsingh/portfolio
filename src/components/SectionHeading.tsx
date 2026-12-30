@@ -1,4 +1,14 @@
-function SectionHeading({ index, label, title, accent }) {
+function SectionHeading({
+  index,
+  label,
+  title,
+  accent,
+}: {
+  index: string;
+  label: string;
+  title: string;
+  accent: string;
+}) {
   return (
     <div className="mb-12 grid gap-6 border-b border-white/10 pb-10 md:grid-cols-[120px_1fr] md:items-end xl:mb-16 xl:grid-cols-[160px_1fr]">
       <div className="hidden font-display text-7xl leading-none text-white/6 md:block xl:text-[5.5rem]">
